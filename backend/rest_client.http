@@ -5,10 +5,6 @@
 @clienteSenha = Cliente@123
 
 # AUTO SHOPPING - TESTE DA API
-#
-# Execute as requisições na ordem em que aparecem neste arquivo.
-# Use a extensão REST Client do VS Code e clique em "Send Request".
-# Para repetir todos os cadastros desde o início, utilize um banco vazio.
 
 ###############################################################################
 # 1. CADASTRAR O PRIMEIRO ADMINISTRADOR
