@@ -65,6 +65,71 @@ const veiculosFixos = [
         cor: 'Branco',
         descricao: 'Hatch confortável, econômico e completo para o dia a dia.',
         imagem: 'onix-hatch.jpg'
+    },
+    {
+        categoria: 'SUV',
+        descricaoCategoria: 'Utilitários esportivos disponíveis na loja',
+        nome: 'Hyundai Creta Comfort',
+        marca: 'Hyundai',
+        modelo: 'Creta',
+        versao: 'Comfort',
+        ano: 2025,
+        preco: 149990,
+        quilometragem: 0,
+        combustivel: 'Flex',
+        cambio: 'Automático',
+        cor: 'Branco',
+        descricao: 'SUV compacto para o dia a dia.',
+        imagem: 'creta.jpeg'
+    },
+    {
+        categoria: 'Picape',
+        descricaoCategoria: 'Picapes disponíveis na loja',
+        nome: 'Fiat Strada Freedom',
+        marca: 'Fiat',
+        modelo: 'Strada',
+        versao: 'Freedom',
+        ano: 2025,
+        preco: 119990,
+        quilometragem: 0,
+        combustivel: 'Flex',
+        cambio: 'Manual',
+        cor: 'Prata',
+        descricao: 'Picape compacta para trabalho e uso diário.',
+        imagem: 'strada.webp'
+    },
+    {
+        categoria: 'SUV',
+        descricaoCategoria: 'Utilitários esportivos disponíveis na loja',
+        nome: 'Nissan Kicks',
+        marca: 'Nissan',
+        modelo: 'Kicks',
+        versao: '',
+        ano: 2024,
+        preco: 119990,
+        quilometragem: 0,
+        combustivel: 'Flex',
+        cambio: 'Automático',
+        cor: 'Cinza',
+        descricao: 'SUV compacto para o dia a dia.',
+        imagem: 'kicks2.jpeg',
+        imagemAnterior: 'kicks2024.jpg'
+    },
+    {
+        categoria: 'SUV',
+        descricaoCategoria: 'Utilitários esportivos disponíveis na loja',
+        nome: 'GWM Haval H6 HEV One',
+        marca: 'GWM',
+        modelo: 'Haval H6',
+        versao: 'HEV One',
+        ano: 2027,
+        preco: 229990,
+        quilometragem: 0,
+        combustivel: 'Híbrido',
+        cambio: 'Automático',
+        cor: 'Cinza',
+        descricao: 'SUV híbrido para o dia a dia.',
+        imagem: 'havalH6hEVOne2027.webp'
     }
 ]
 
@@ -101,6 +166,8 @@ const sincronizar = async () => {
                     imagem: valores.imagem,
                     ativo: true
                 })
+            } else if ((!produto.imagem || (valores.imagemAnterior && produto.imagem === valores.imagemAnterior)) && valores.imagem) {
+                await produto.update({ imagem: valores.imagem })
             }
 
             const estoque = await Estoque.findOne({ where: { idProduto: produto.codProduto } })
@@ -114,7 +181,7 @@ const sincronizar = async () => {
             }
         }
 
-        console.log('Banco sincronizado e 4 veículos fixos cadastrados com sucesso!')
+        console.log(`Banco sincronizado e ${veiculosFixos.length} veículos fixos verificados com sucesso!`)
     } catch (err) {
         console.error('Erro ao sincronizar o banco de dados!', err.message)
     } finally {
